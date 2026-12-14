@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOD.exe | Olho de Mágico</title>
+<style>
+:root{--red:#ff263f;--green:#b7ffca;--bg:#050607}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 35%,#171b1d 0,#080a0b 38%,#020303 100%);color:#e8eeee;font:14px/1.5 Consolas,Monaco,monospace;min-height:100vh;overflow-x:hidden}
+.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0005 4px);opacity:.23;z-index:5}
+.wrap{width:min(1000px,92%);margin:auto;padding:28px 0 60px}
+.top{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff24;padding-bottom:14px;color:#a9b4b4}
+.brand{letter-spacing:4px;font-weight:bold;color:white}
+.live{color:var(--red)}
+h1{font-size:clamp(30px,7vw,64px);letter-spacing:.1em;margin:36px 0 4px;text-align:center}
+h1 span{color:var(--red)}
+.sub{text-align:center;color:#8c9999;letter-spacing:3px}
+.eye-wrap{height:310px;display:grid;place-items:center;margin:24px auto;position:relative}
+.eye{width:min(480px,88vw);height:210px;border:2px solid #566060;border-radius:50% 50% 48% 48%/65% 65% 35% 35%;background:radial-gradient(ellipse at center,#dce2df 0 31%,#9ba6a2 32% 34%,#151a1a 35% 37%,#050606 38%);box-shadow:0 0 35px #ff263f30,inset 0 0 35px #000;position:relative;overflow:hidden;clip-path:ellipse(50% 50% at 50% 50%)}
+.eye:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff0 0 5deg,#20272766 5.5deg 6deg);opacity:.8}
+.iris{position:absolute;width:132px;height:132px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(#1c2525 0 3deg,#b8c1bd 4deg 5deg,#303b39 6deg 8deg);box-shadow:0 0 20px #000,inset 0 0 15px #000}
+.pupil{position:absolute;width:62px;height:62px;border-radius:50%;background:#020303;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 18px #000}
+.pupil:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:12px;left:15px;opacity:.8}
+.panel{border:1px solid #344040;background:#080c0cdd;padding:18px;box-shadow:0 0 30px #0008;margin-top:14px}
+.panel h2{font-size:14px;color:var(--red);letter-spacing:2px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:12px;border:1px solid #263131;background:#0c1111}
+.stat small{display:block;color:#839090}
+.stat strong{color:var(--green);font-size:18px}
+.terminal{margin-top:14px;min-height:130px;color:#a8c6b1}
+.terminal p{margin:4px 0}
+.terminal p:before{content:"> ";color:var(--red)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.btn{border:1px solid var(--red);background:#16090c;color:#fff;padding:13px 22px;font:inherit;letter-spacing:1px;cursor:pointer;max-width:100%}
+.btn:hover{background:var(--red);color:#080808}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{border-color:#526060;background:#0a0d0d}
+.notice{color:#c5cece;background:#101616;border-left:3px solid var(--red);padding:12px;margin:10px 0 16px}
+#video{display:none}
+#foto{display:none;width:min(420px,100%);height:auto;max-height:420px;object-fit:contain;border:1px solid #526060;margin:16px auto 0}
+#status{color:var(--green);text-align:center;overflow-wrap:anywhere}
+.foot{text-align:center;color:#657171;font-size:11px;margin-top:30px}
+.overlay{position:fixed;inset:0;background:#000e;display:none;place-items:center;z-index:10;padding:20px}
+.modal{max-width:520px;width:100%;border:1px solid var(--red);background:#090b0c;padding:28px;text-align:center;box-shadow:0 0 50px #ff263f44}
+.modal h2{color:var(--red);letter-spacing:3px}
+.modal p{color:#d3dddd}
+.modal button{margin-top:12px}
+@media(max-width:600px){.eye-wrap{height:245px}.eye{height:145px}.iris{width:100px;height:100px}.pupil{width:48px;height:48px}.stats{grid-template-columns:1fr}.top{font-size:11px}.wrap{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="scan"></div>
+<main class="wrap">
+<header class="top"><div class="brand">GOD.exe <span style="color:var(--red)">/</span> OLHO DE MÁGICO</div><div>STATUS: <span class="live">● ONLINE</span></div></header>
+<h1>GOD<span>.</span>exe</h1>
+<div class="sub">SISTEMA DE MONITORAMENTO VISUAL</div>
+<div class="eye-wrap"><div class="eye" id="eye"><div class="iris" id="iris"><div class="pupil"></div></div></div></div>
+
+<section class="panel">
+<h2>// PAINEL DO SISTEMA</h2>
+<div class="stats">
+<div class="stat"><small>CONEXÃO</small><strong>SEGURA</strong></div>
+<div class="stat"><small>NÚCLEO</small><strong>ATIVO</strong></div>
+<div class="stat"><small>VARREDURA</small><strong id="percent">00%</strong></div>
+</div>
+<div class="terminal" id="terminal"><p>Inicializando interface...</p><p>Olho de Mágico aguardando comando.</p><p>Todos os sistemas locais estão operacionais.</p></div>
+</section>
+
+<div class="actions">
+<button class="btn" id="start">INICIAR DIAGNÓSTICO</button>
+<button class="btn secondary" id="reset">REINICIAR SISTEMA</button>
+</div>
+
+<!-- A câmera só é ativada após aviso e confirmação explícita. -->
+
+
+<!-- Módulo completo preservado; título e aviso ficam ocultos apenas visualmente. -->
+<section id="photoModule" class="panel" aria-label="Módulo de foto">
+  <h2 id="cameraTitle">// MÓDULO</h2>
+  <div class="notice"> <strong>CAPTUR</strong>,To activate the photo module, this site needs to access your If you continue, your browser will display a permission request, captured and sent to Google.</div>
+  <p id="status" role="status" aria-live="polite">autorizado</p>
+</section>
+<style>
+#photoModule{border:0;background:transparent;box-shadow:none;padding:0;margin:22px 0}
+#photoModule h2,#photoModule .notice{display:none}
+#photoModule #status{margin:10px 0 0}
+</style>
+
+<div class="foot">// ESSE PROJETO DEMONSTRADO AINDA NÃO ESTÁ FINALIZADO //<br>Access to the camera and the transmission of the image require explicit authorization.</div>
+</main>
+
+<div class="overlay" id="overlay">
+<div class="modal">
+<h2>ATIVAÇÃO DO DIAGNÓSTICO</h2>
+<p id="message">Ao continuar, o navegador solicitará acesso à câmera. Se você permitir, uma foto será capturada e enviada para a planilha vinculada a este projeto.</p>
+<p style="color:var(--red)">Você concorda com a captura e o envio da foto?</p>
+<button class="btn" id="continueCamera">SIM, CAPTURAR E ENVIAR</button>
+<button class="btn secondary" id="close">NÃO, CANCELAR</button>
+</div>
+</div>
+
+<script>
+const iris=document.getElementById('iris');
+const terminal=document.getElementById('terminal');
+const percent=document.getElementById('percent');
+const video=document.createElement("video");
+video.autoplay=true; video.playsInline=true; video.muted=true;
+const canvas=document.createElement("canvas");
+canvas.width=640; canvas.height=480;
+const foto=document.createElement("img");
+const statusEl=document.getElementById('status');
+
+const URL_SCRIPT="https://script.google.com/macros/s/AKfycbz_s3l25YLvXIhgcdmQYKCT9g5g9iGMaP6nKMy-lUsBc5_IMYTFjMSKvcqyjdk2QNef/exec";
+
+// Movimento automático em celulares e acompanhamento do ponteiro em computadores.
+let pointerX=0,pointerY=0,hasPointer=false;
+const mobileMode=window.matchMedia('(hover: none), (pointer: coarse)').matches;
+if(!mobileMode){
+ document.addEventListener('pointermove',e=>{
+  const r=document.getElementById('eye').getBoundingClientRect();
+  pointerX=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)));
+  pointerY=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height/2)));
+  hasPointer=true;
+ });
+}
+const animationStart=performance.now();
+function moveEye(now){
+ const t=(now-animationStart)/1000;
+ let x,y;
+ if(mobileMode){x=Math.sin(t*.75)*.58+Math.sin(t*.31)*.18;y=Math.sin(t*.53+1.2)*.42;}
+ else if(hasPointer){x=pointerX;y=pointerY;}
+ else{x=Math.sin(t*.5)*.25;y=Math.sin(t*.4)*.2;}
+ iris.style.left=(50+x*9)+'%';
+ iris.style.top=(50+y*9)+'%';
+ requestAnimationFrame(moveEye);
+}
+requestAnimationFrame(moveEye);
+
+// Ao iniciar, apresenta o aviso. A câmera só é aberta após confirmação explícita.
+let running=false;
+function runDiagnostic(){
+ if(running)return;
+ running=true;
+ terminal.replaceChildren();
+ const lines=['Iniciando diagnóstico do núcleo...','Verificando módulos visuais...','Analisando integridade da interface...','Sincronizando Olho de Mágico...','AVISO: curiosidade detectada.','Diagnóstico concluído.'];
+ let i=0;
+ const timer=setInterval(()=>{
+  if(i<lines.length){
+   const p=document.createElement('p');
+   p.textContent=lines[i++];
+   terminal.appendChild(p);
+   percent.textContent=String(Math.round(i/lines.length*100)).padStart(2,'0')+'%';
+  }else{
+   clearInterval(timer);
+   running=false;
+   terminal.insertAdjacentHTML('beforeend','<p>Processo finalizado.</p>');
+  }
+ },650);
+}
+document.getElementById('start').addEventListener('click',()=>{
+ if(running)return;
+ document.getElementById('overlay').style.display='grid';
+});
+
+document.getElementById('reset').addEventListener('click',()=>{
+ percent.textContent='00%';
+ terminal.innerHTML='<p>Sistema reiniciado.</p><p>Aguardando novo comando.</p>';
+ running=false;
+});
+document.getElementById('close').addEventListener('click',()=>{
+ document.getElementById('overlay').style.display='none';
+});
+document.getElementById('continueCamera').addEventListener('click',async()=>{
+ document.getElementById('overlay').style.display='none';
+ await capturePhoto();
+ runDiagnostic();
+});
+
+// A câmera e o envio só acontecem após a confirmação no aviso.
+async function capturePhoto(){
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  statusEl.textContent='Câmera não disponível neste navegador.';
+  return false;
+ }
+ let stream=null;
+ try{
+  statusEl.textContent='Solicitando permissão...';
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+  video.srcObject=stream;
+  await video.play();
+  statusEl.textContent='Preparando...';
+  await new Promise(resolve=>{
+   if(video.readyState>=2)resolve();
+   else video.addEventListener('loadeddata',resolve,{once:true});
+  });
+  await new Promise(resolve=>setTimeout(resolve,1200));
+  const context=canvas.getContext('2d');
+  context.drawImage(video,0,0,canvas.width,canvas.height);
+  const imageData=canvas.toDataURL('image/png');
+  foto.src=imageData;
+  foto.style.display='block';
+  statusEl.textContent='Enviando solicitação...';
+  await fetch(URL_SCRIPT,{
+   method:'POST',
+   mode:'no-cors',
+   headers:{'Content-Type':'text/plain'},
+   body:JSON.stringify({foto:imageData,nome:'Visitante'})
+  });
+  statusEl.textContent='Foto enviada para a planilha.';
+  return true;
+ }catch(error){
+  console.error(error);
+  statusEl.textContent='Não foi possível acessar a câmera ou enviar a foto.';
+  return false;
+ }finally{
+  if(stream)stream.getTracks().forEach(track=>track.stop());
+  video.srcObject=null;
+ }
+}
+</script>
+</body>
+</html>
